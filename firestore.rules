@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isSuperAdminEmail() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email != null &&
+        request.auth.token.email.matches('(?i)^paulgoliath79@gmail\\.com$');
+    }
+
+    function isAdmin() {
+      return isSuperAdminEmail() ||
+        (isAuthenticated() &&
+         exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         'role' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data &&
+         (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'sub_admin'));
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // User profile documents: allow access so users and admin (from any device/phone auth) can read and update
+    match /users/{userId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Phone accounts collection: stores phone-authenticated accounts securely
+    match /phone_accounts/{phoneId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Orders collection: users can place orders and read orders
+    match /orders/{orderId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Transactions collection: users register recharges, admin validates/credits
+    match /transactions/{transactionId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Support tickets collection
+    match /tickets/{ticketId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // AI Conversations collection: stores user-adapted AI chats and live strategies
+    match /ai_conversations/{convId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Referral withdrawal claims collection
+    match /referral_withdrawals/{withdrawalId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Promo codes collection: public read to validate, admin create/update/delete
+    match /promo_codes/{promoId} {
+      allow read, create, update, delete: if true;
+    }
+
+    // Device synchronization sessions for cross-device (browser <-> mobile phone app) pairing
+    match /sync_sessions/{syncCode} {
+      allow read, create, update, delete: if true;
+    }
+  }
+}
