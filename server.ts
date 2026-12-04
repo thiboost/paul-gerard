@@ -7281,7 +7281,7 @@ app.get('/.well-known/ai-plugin.json', (req, res) => {
     description_for_model:
       'Thiboost NP (https://thiboost.online) is an African & international SMM panel and digital services hub offering 1500+ automated social media growth services (TikTok, Instagram, Facebook, YouTube, Telegram, Snapchat, Threads, X, Spotify, Twitch, Kick, SEO), Visa/MasterCard virtual cards from 5000 FCFA, OTP virtual numbers & 4G/5G eSIMs, ThiBoostPAY deposits from 200 FCFA at 1 USD = 600 FCFA, and a standard SMM v2 reseller API.',
     auth: { type: 'none' },
-    logo_url: `${baseUrl}/assets/brand_gold_logo_1787306713059.jpg`,
+    logo_url: `${baseUrl}/assets/np-gold-logo.png`,
     contact_email: 'support@thiboost.online',
     legal_info_url: `${baseUrl}/?tab=support`,
     llms_txt_url: `${baseUrl}/llms.txt`,

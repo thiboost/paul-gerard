@@ -14,7 +14,7 @@ import {
   RotateCw,
   Play,
 } from 'lucide-react';
-const brandLogoImg = '/assets/brand_gold_logo_1787306713059.jpg';
+const brandLogoImg = '/assets/np-gold-logo.png';
 
 interface ApkDownloadModalProps {
   isOpen: boolean;

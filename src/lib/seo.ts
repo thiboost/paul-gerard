@@ -147,7 +147,7 @@ export function syncDocumentSeo(activeTab: string, lang: string = 'fr') {
       ? window.location.origin
       : 'https://thiboost.online';
   const canonicalUrl = `${origin}${meta.canonicalPath}`;
-  const ogImageUrl = `${origin}/assets/brand_gold_logo_1787306713059.jpg`;
+  const ogImageUrl = `${origin}/assets/np-gold-logo.png`;
 
   document.title = meta.title;
 
