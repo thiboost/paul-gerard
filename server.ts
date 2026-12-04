@@ -1686,10 +1686,7 @@ function getSafeAppBaseUrl(req: express.Request): string {
       const oh = parsedOrigin.hostname.toLowerCase();
       if (
         parsedOrigin.protocol === 'https:' &&
-        (oh === 'thiboost.online' ||
-          oh === 'www.thiboost.online' ||
-          oh.endsWith('.netlify.app') ||
-          oh.endsWith('.vercel.app'))
+        (oh === 'thiboost.online' || oh === 'www.thiboost.online' || oh.endsWith('.netlify.app'))
       ) {
         return parsedOrigin.origin;
       }
@@ -7034,7 +7031,6 @@ app.use((req, res, next) => {
     if (
       cleanHost.endsWith('.ai.studio') ||
       cleanHost.endsWith('.run.app') ||
-      cleanHost.endsWith('.vercel.app') ||
       cleanHost.endsWith('.netlify.app')
     ) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
