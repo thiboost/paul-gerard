@@ -70,7 +70,7 @@ export const ResellerAPITab: React.FC<ResellerAPITabProps> = ({
   const [testingAPI, setTestingAPI] = useState(false);
   const [apiResponseJSON, setApiResponseJSON] = useState<string | null>(null);
 
-  // Base API URL — mask temporary preview/platform hostnames behind official domain
+  // Base API URL — always expose official thiboost.online domain
   const [apiUrl, setApiUrl] = useState('https://thiboost.online/api/v2');
 
   useEffect(() => {

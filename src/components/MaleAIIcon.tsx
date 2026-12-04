@@ -1,5 +1,5 @@
 import React from 'react';
-import thiboostAILogoImg from '../assets/images/thiboost_ai_logo_1795483245610.jpg';
+const thiboostAILogoImg = '/assets/thiboost_ai_logo_1795483245610.jpg';
 
 interface MaleAIIconProps {
   className?: string;

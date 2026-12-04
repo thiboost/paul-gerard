@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import brandLogoImg from '../assets/images/brand_gold_logo_1787306713059.jpg';
 import { Zap, ShieldCheck, Sparkles } from 'lucide-react';
+const brandLogoImg = '/assets/brand_gold_logo_1787306713059.jpg';
 
 interface SplashScreenProps {
   onComplete?: () => void;

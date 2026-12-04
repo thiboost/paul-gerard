@@ -1,5 +1,5 @@
 import React from 'react';
-import brandLogoImg from '../assets/images/brand_gold_logo_1787306713059.jpg';
+const brandLogoImg = '/assets/brand_gold_logo_1787306713059.jpg';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
