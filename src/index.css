@@ -1,6 +1,77 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ========================================================
+   THIBOOST NP — IDENTITÉ "OR & OBSIDIENNE"
+   Neutrals are remapped to the charcoal of the monogram,
+   accent palettes are remapped to its metallic gold.
+   ======================================================== */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-slate-50: #f7f7f5;
+  --color-slate-100: #efeeeb;
+  --color-slate-200: #e2e0db;
+  --color-slate-300: #c9c6bf;
+  --color-slate-400: #9b978f;
+  --color-slate-500: #706c65;
+  --color-slate-600: #53504b;
+  --color-slate-700: #3a3935;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #0e0e10;
+
+  --color-indigo-50: #fbf8ef;
+  --color-indigo-100: #f6eed6;
+  --color-indigo-200: #ecdcab;
+  --color-indigo-300: #e2c77c;
+  --color-indigo-400: #d6b25a;
+  --color-indigo-500: #c49b3c;
+  --color-indigo-600: #9f7a27;
+  --color-indigo-700: #7f611f;
+  --color-indigo-800: #62491b;
+  --color-indigo-900: #463416;
+  --color-indigo-950: #261c0b;
+
+  --color-amber-50: #fbf8ef;
+  --color-amber-100: #f6eed6;
+  --color-amber-200: #ecdcab;
+  --color-amber-300: #e7cd85;
+  --color-amber-400: #dcb95e;
+  --color-amber-500: #c9a13f;
+  --color-amber-600: #a8822b;
+  --color-amber-700: #846622;
+  --color-amber-800: #654e1c;
+  --color-amber-900: #483717;
+  --color-amber-950: #281e0c;
+
+  --color-purple-50: #f8f4ee;
+  --color-purple-100: #efe5d6;
+  --color-purple-200: #dfc9aa;
+  --color-purple-300: #cba77a;
+  --color-purple-400: #b88a55;
+  --color-purple-500: #a0723f;
+  --color-purple-600: #855c32;
+  --color-purple-700: #6b4929;
+  --color-purple-800: #523822;
+  --color-purple-900: #3b291a;
+  --color-purple-950: #21160d;
+
+  --color-violet-50: #f8f4ee;
+  --color-violet-100: #efe5d6;
+  --color-violet-200: #dfc9aa;
+  --color-violet-300: #cba77a;
+  --color-violet-400: #b88a55;
+  --color-violet-500: #a0723f;
+  --color-violet-600: #855c32;
+  --color-violet-700: #6b4929;
+  --color-violet-800: #523822;
+  --color-violet-900: #3b291a;
+  --color-violet-950: #21160d;
+}
+
 @layer base {
   html {
     color-scheme: light dark;
@@ -11,7 +82,18 @@
   
   html.dark {
     color-scheme: dark;
-    background-color: #080C16;
+    background-color: #0d0d0f;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background-color: #c9a13f;
+    color: #0e0e10;
   }
 
   body {
@@ -24,7 +106,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-theme-primary, #4F46E5);
+    outline: 2px solid var(--color-theme-primary, #c9a13f);
     outline-offset: 2px;
   }
 
@@ -66,16 +148,42 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.4);
+  background: rgba(159, 122, 39, 0.35);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.6);
+  background: rgba(201, 161, 63, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.8);
+  background: rgba(201, 161, 63, 0.7);
+}
+
+/* Metallic gold foil, sampled from the NP monogram */
+.bg-gold-foil {
+  background-image: linear-gradient(135deg, #f4e2a6 0%, #d9b65c 32%, #a8822b 62%, #e8cd82 100%);
+}
+
+.text-gold-foil {
+  background-image: linear-gradient(180deg, #f6e5ad 0%, #dcb95e 45%, #a8822b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  border: 1px solid rgba(201, 161, 63, 0.28);
+}
+
+@keyframes ringRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-rotate {
+  animation: ringRotate 40s linear infinite;
 }
 
 /* Animations */
@@ -100,7 +208,7 @@
 }
 
 .pulse-glow {
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 15px rgba(201, 161, 63, 0.35);
 }
 
 /* Cyber-Organique Keyframes & Utilities */
@@ -116,11 +224,11 @@
 @keyframes bioPulse {
   0%, 100% {
     opacity: 0.7;
-    filter: drop-shadow(0 0 12px rgba(0, 255, 157, 0.4));
+    filter: drop-shadow(0 0 12px rgba(201, 161, 63, 0.35));
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 25px rgba(0, 255, 157, 0.85)) drop-shadow(0 0 35px rgba(0, 240, 255, 0.5));
+    filter: drop-shadow(0 0 24px rgba(220, 185, 94, 0.7));
   }
 }
 
@@ -148,7 +256,7 @@
 
 .animate-bio-pulse {
   opacity: 0.85;
-  filter: drop-shadow(0 0 15px rgba(0, 255, 157, 0.5));
+  filter: drop-shadow(0 0 15px rgba(201, 161, 63, 0.45));
 }
 
 .animate-neon-scan {
@@ -161,16 +269,16 @@
 }
 
 .cyber-glass-panel {
-  background: rgba(10, 15, 29, 0.75);
+  background: rgba(14, 14, 16, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 255, 157, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 0 18px 0 rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(201, 161, 63, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 0 18px 0 rgba(201, 161, 63, 0.05);
 }
 
 .cyber-glass-active {
-  border-color: rgba(0, 255, 157, 0.6);
-  box-shadow: 0 0 25px rgba(0, 255, 157, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.15);
+  border-color: rgba(201, 161, 63, 0.6);
+  box-shadow: 0 0 25px rgba(201, 161, 63, 0.22), inset 0 0 20px rgba(201, 161, 63, 0.1);
 }
 
 .no-scrollbar::-webkit-scrollbar {
