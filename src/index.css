@@ -290,16 +290,16 @@
 }
 
 /* ========================================================
-   WEEKLY CYCLICAL DAY THEMES (LUNDI -> DIMANCHE)
+   BRAND SURFACE TOKENS (single identity, every day)
    ======================================================== */
 
 :root {
-  --color-theme-primary: #2563eb;
-  --color-theme-primary-hover: #1d4ed8;
-  --color-theme-accent: #f97316;
-  --color-theme-bg-light: #f4f8ff;
-  --color-theme-bg-dark: #070c18;
-  --color-theme-glow: rgba(37, 99, 235, 0.35);
+  --color-theme-primary: #a8822b;
+  --color-theme-primary-hover: #846622;
+  --color-theme-accent: #dcb95e;
+  --color-theme-bg-light: #f5f4f1;
+  --color-theme-bg-dark: #0d0d0f;
+  --color-theme-glow: rgba(201, 161, 63, 0.35);
 }
 
 html,
@@ -310,62 +310,6 @@ body {
 html.dark,
 html.dark body {
   background-color: var(--color-theme-bg-dark);
-}
-
-/* Lundi: Bleu-Orange */
-.theme-day-lundi {
-  --color-theme-primary: #2563eb;
-  --color-theme-accent: #f97316;
-  --color-theme-bg-light: #f4f8ff;
-  --color-theme-bg-dark: #070c18;
-}
-
-/* Mardi: Bleu Saphir */
-.theme-day-mardi {
-  --color-theme-primary: #0284c7;
-  --color-theme-accent: #06b6d4;
-  --color-theme-bg-light: #f2f9ff;
-  --color-theme-bg-dark: #050e1a;
-}
-
-/* Mercredi: Marron & Bronze */
-.theme-day-mercredi {
-  --color-theme-primary: #92400e;
-  --color-theme-accent: #d97706;
-  --color-theme-bg-light: #fdf8f3;
-  --color-theme-bg-dark: #130c06;
-}
-
-/* Jeudi: Rouge Rubis */
-.theme-day-jeudi {
-  --color-theme-primary: #dc2626;
-  --color-theme-accent: #f43f5e;
-  --color-theme-bg-light: #fff5f6;
-  --color-theme-bg-dark: #16070a;
-}
-
-/* Vendredi: Émeraude & Or */
-.theme-day-vendredi {
-  --color-theme-primary: #059669;
-  --color-theme-accent: #eab308;
-  --color-theme-bg-light: #f3fbf7;
-  --color-theme-bg-dark: #06140e;
-}
-
-/* Samedi: Violet Impérial */
-.theme-day-samedi {
-  --color-theme-primary: #7c3aed;
-  --color-theme-accent: #f59e0b;
-  --color-theme-bg-light: #f8f5ff;
-  --color-theme-bg-dark: #0e0818;
-}
-
-/* Dimanche: Or Royal */
-.theme-day-dimanche {
-  --color-theme-primary: #b45309;
-  --color-theme-accent: #f59e0b;
-  --color-theme-bg-light: #fefbf2;
-  --color-theme-bg-dark: #110d05;
 }
 
 /* ========================================================

@@ -35,7 +35,50 @@ export interface DayThemeConfig {
   borderHover: string;
 }
 
+const BRAND_THEME: Omit<DayThemeConfig, 'id' | 'dayLabel' | 'scheduleLabel'> = {
+  label: 'Or & Obsidienne',
+  description: 'Identité officielle Thiboost NP : Or métallique & Obsidienne',
+  primaryHex: '#a8822b',
+  primaryHoverHex: '#846622',
+  accentHex: '#dcb95e',
+  darkAccentTextHex: '#e7cd85',
+  softLightHex: '#fbf8ef',
+  softDarkHex: '#261c0b',
+  borderLightHex: '#ecdcab',
+  borderDarkHex: '#62491b',
+  bgLightHex: '#f5f4f1',
+  bgDarkHex: '#0d0d0f',
+  surfaceLightHex: '#ffffff',
+  surfaceDarkHex: '#18181b',
+  gradientClass: 'from-amber-300 via-amber-500 to-amber-700',
+  pillGradient: 'bg-gold-foil',
+  badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
+  glowColor: 'rgba(201, 161, 63, 0.35)',
+  borderHover: 'hover:border-amber-500',
+};
+
+const brandDay = (id: DayThemeId, dayLabel: string): DayThemeConfig => ({
+  ...BRAND_THEME,
+  id,
+  dayLabel,
+  scheduleLabel: `${dayLabel} · ${BRAND_THEME.label}`,
+});
+
+/**
+ * The brand identity is now a single gold & obsidian theme applied every day.
+ * The legacy per-day palettes are kept below for reference only.
+ */
 export const DAY_THEMES: Record<DayThemeId, DayThemeConfig> = {
+  lundi: brandDay('lundi', 'Lundi'),
+  mardi: brandDay('mardi', 'Mardi'),
+  mercredi: brandDay('mercredi', 'Mercredi'),
+  jeudi: brandDay('jeudi', 'Jeudi'),
+  vendredi: brandDay('vendredi', 'Vendredi'),
+  samedi: brandDay('samedi', 'Samedi'),
+  dimanche: brandDay('dimanche', 'Dimanche'),
+};
+
+export const LEGACY_DAY_THEMES: Record<DayThemeId, DayThemeConfig> = {
   lundi: {
     id: 'lundi',
     label: 'Bleu-Orange',
@@ -302,22 +345,14 @@ export function applyTheme(theme: Theme, dayThemeId: DayThemeId = getAutomaticDa
   root.style.setProperty('--color-theme-surface-dark', cfg.surfaceDarkHex);
   root.style.setProperty('--color-theme-glow', cfg.glowColor);
 
-  // Map primary Tailwind accent palette variables to active day theme
-  root.style.setProperty('--color-indigo-50', cfg.softLightHex);
-  root.style.setProperty('--color-indigo-100', cfg.softLightHex);
-  root.style.setProperty('--color-indigo-200', cfg.borderLightHex);
-  root.style.setProperty('--color-indigo-300', cfg.darkAccentTextHex);
-  root.style.setProperty('--color-indigo-400', cfg.darkAccentTextHex);
-  root.style.setProperty('--color-indigo-500', cfg.primaryHex);
-  root.style.setProperty('--color-indigo-600', cfg.primaryHex);
-  root.style.setProperty('--color-indigo-700', cfg.primaryHoverHex);
-  root.style.setProperty('--color-indigo-800', cfg.borderDarkHex);
-  root.style.setProperty('--color-indigo-900', cfg.softDarkHex);
-  root.style.setProperty('--color-indigo-950', cfg.softDarkHex);
+  // The gold palette (indigo/amber aliases) is defined once in index.css @theme.
+  [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].forEach((shade) =>
+    root.style.removeProperty(`--color-indigo-${shade}`)
+  );
 
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', cfg.primaryHex);
+    metaTheme.setAttribute('content', theme === 'dark' ? cfg.bgDarkHex : cfg.bgLightHex);
   }
 
   localStorage.setItem(THEME_STORAGE_KEY, theme);
